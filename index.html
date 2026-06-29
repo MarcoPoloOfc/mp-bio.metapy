@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reino Metaphyta — Coletânea de Biologia | Marco Polo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2230;
+    --card: #1e2736;
+    --border: #2d3748;
+    --text: #e6edf3;
+    --text2: #8b98a8;
+    --text3: #6e7d8e;
+    --green: #3fb950;
+    --green2: #2ea043;
+    --teal: #39d0cc;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+    --yellow: #d4a017;
+    --red: #f85149;
+    --accent: #3fb950;
+
+    /* Light mode */
+    --lbg: #f5f8f2;
+    --lbg2: #eaf0e6;
+    --lbg3: #dde8d7;
+    --lcard: #ffffff;
+    --lborder: #c5d5bc;
+    --ltext: #1a2a12;
+    --ltext2: #3d5a30;
+    --ltext3: #587045;
+  }
+
+  body.light {
+    --bg: var(--lbg);
+    --bg2: var(--lbg2);
+    --bg3: var(--lbg3);
+    --card: var(--lcard);
+    --border: var(--lborder);
+    --text: var(--ltext);
+    --text2: var(--ltext2);
+    --text3: var(--ltext3);
+    --accent: #2ea043;
+    --blue: #1a7f4e;
+    --purple: #6a3ca8;
+    --orange: #b05a10;
+    --teal: #147d7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+
+  /* ─── PARTICLES ─── */
+  #particles {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .leaf {
+    position: absolute;
+    opacity: 0;
+    animation: floatLeaf linear infinite;
+    font-size: 14px;
+  }
+
+  @keyframes floatLeaf {
+    0%   { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* ─── HEADER / HERO ─── */
+  header {
+    position: relative; z-index: 2;
+    padding: 0 0 60px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg2) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #0d2b14 0%, #0d1b2e 50%, #1a0d2e 100%);
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body.light .hero-banner {
+    background: linear-gradient(135deg, #d4ead3 0%, #c8dae8 50%, #d8cce8 100%);
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(63,185,80,0.08) 0%, transparent 70%);
+  }
+
+  .dna-emoji {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text);
+    position: relative; z-index: 1;
+  }
+  header h1 span { color: var(--green); }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--text2);
+    margin: 10px 0 24px;
+    position: relative; z-index: 1;
+  }
+
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .badge {
+    background: rgba(63,185,80,0.12);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto;
+    transition: background 0.3s;
+  }
+  body.light nav { background: rgba(245,248,242,0.95); }
+  nav a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { color: var(--green); border-color: var(--green); }
+
+  .nav-toggle {
+    margin-left: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-toggle:hover { color: var(--text); border-color: var(--text3); }
+
+  /* ─── LAYOUT ─── */
+  main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 20px 80px; }
+
+  section { margin-top: 60px; }
+  section:first-of-type { margin-top: 48px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    font-size: 2rem;
+    width: 50px; height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .section-header .section-sub {
+    font-size: 0.82rem;
+    color: var(--text3);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--text3); transform: translateY(-1px); }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p, .card li { font-size: 0.9rem; color: var(--text2); }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 4px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .highlight { color: var(--green); font-weight: 600; }
+  .hl-blue { color: var(--blue); font-weight: 600; }
+  .hl-purple { color: var(--purple); font-weight: 600; }
+  .hl-orange { color: var(--orange); font-weight: 600; }
+  .hl-teal { color: var(--teal); font-weight: 600; }
+  .hl-red { color: var(--red); font-weight: 600; }
+
+  /* ─── BIG TABLE ─── */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--bg3);
+    color: var(--text);
+    font-weight: 600;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  body.light tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+  .yes { color: var(--green); font-weight: 700; }
+  .no  { color: var(--red); font-weight: 700; }
+
+  /* ─── EVOLUTION CHAIN ─── */
+  .evo-chain {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .evo-node {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .evo-node:hover { border-color: var(--green); color: var(--green); transform: scale(1.04); }
+  .evo-arrow { color: var(--green); font-size: 1.2rem; font-weight: 700; }
+
+  /* ─── CYCLE VISUAL ─── */
+  .cycle-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .cycle-steps {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+    max-width: 700px; margin: 0 auto;
+  }
+  .cycle-step {
+    display: flex; align-items: center;
+  }
+  .cycle-pill {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cy-sporo { background: rgba(88,166,255,0.15); border: 1px solid rgba(88,166,255,0.35); color: var(--blue); }
+  .cy-gameto { background: rgba(188,140,255,0.15); border: 1px solid rgba(188,140,255,0.35); color: var(--purple); }
+  .cy-neutral { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); }
+  .cycle-arr { padding: 0 6px; color: var(--green); font-weight: 700; font-size: 1rem; }
+
+  /* ─── HORMONE CARDS ─── */
+  .hormone-card {
+    border-left: 3px solid;
+    padding-left: 16px;
+    margin-bottom: 16px;
+  }
+  .hc-auxina   { border-color: var(--green); }
+  .hc-gibere   { border-color: var(--blue); }
+  .hc-etileno  { border-color: var(--orange); }
+  .hormone-card .hname {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .hormone-card .hname span { font-size: 0.78rem; color: var(--text3); font-weight: 400; margin-left: 8px; }
+  .hormone-card p { font-size: 0.88rem; color: var(--text2); }
+
+  /* ─── QUICK RECAP BANNER ─── */
+  .recap-banner {
+    background: linear-gradient(135deg, rgba(63,185,80,0.08), rgba(88,166,255,0.06));
+    border: 1px solid rgba(63,185,80,0.25);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 20px;
+  }
+  .recap-banner h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.2rem;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+  .recap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .recap-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .recap-item .ri-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .recap-item .ri-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ─── SVG DIAGRAMS ─── */
+  .diagram-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .diagram-box svg text { font-family: 'Space Grotesk', sans-serif; }
+
+  /* ─── PERGUNTAS ─── */
+  .qa-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .qa-question {
+    background: var(--card);
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .qa-question:hover { background: var(--bg3); }
+  .qa-arrow { color: var(--green); transition: transform 0.3s; font-size: 1.1rem; }
+  .qa-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    background: var(--bg2);
+    padding: 0 18px;
+  }
+  .qa-answer.open { max-height: 200px; padding: 14px 18px; }
+  .qa-answer p { font-size: 0.88rem; color: var(--text2); }
+  .qa-answer .qa-open .qa-arrow { transform: rotate(180deg); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text3);
+    font-size: 0.82rem;
+  }
+  footer strong { color: var(--text2); }
+  footer a { color: var(--green); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── PROGRESS BAR ─── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--teal));
+    z-index: 200;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* ─── VOCAB TAGS ─── */
+  .vocab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .vocab-tag {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: help;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .vocab-tag:hover {
+    color: var(--text);
+    border-color: var(--text3);
+  }
+  .vocab-tag[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%; transform: translateX(-50%);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    white-space: nowrap;
+    max-width: 260px;
+    white-space: normal;
+    z-index: 50;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .recap-grid { grid-template-columns: 1fr; }
+    .cycle-steps { flex-direction: column; align-items: center; }
+    .cycle-arr { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body class="dark">
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Floating leaves -->
+<div id="particles"></div>
+
+<!-- HERO -->
+<header>
+  <div class="hero-banner">
+    <span class="dna-emoji">🌿</span>
+    <h1>Reino <span>Metaphyta</span></h1>
+    <p class="subtitle">Coletânea completa para a prova de Biologia &middot; 2º Ano</p>
+    <div class="badge-row">
+      <span class="badge">🌱 Briófitas</span>
+      <span class="badge">🌿 Pteridófitas</span>
+      <span class="badge">🌲 Gimnospermas</span>
+      <span class="badge">🌸 Angiospermas</span>
+      <span class="badge">⚗️ Tecidos Vegetais</span>
+      <span class="badge">🧪 Hormônios</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#resumao">⚡ Resumão Final</a>
+  <a href="#visao-geral">📊 Visão Geral</a>
+  <a href="#briofitas">🌱 Briófitas</a>
+  <a href="#pteridofitas">🌿 Pteridófitas</a>
+  <a href="#gimnospermas">🌲 Gimnospermas</a>
+  <a href="#angiospermas">🌸 Angiospermas</a>
+  <a href="#tecidos">🔬 Tecidos</a>
+  <a href="#hormonios">⚗️ Hormônios</a>
+  <a href="#perguntas">❓ Perguntas</a>
+  <button class="nav-toggle" onclick="toggleMode()" id="modeBtn">☀️ Modo Claro</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     ⚡ RESUMÃO FINAL — TUDO EM 1 PÁGINA
+══════════════════════════════════════════ -->
+<section id="resumao" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">⚡</div>
+    <div>
+      <div class="section-sub">Para revisar na hora H</div>
+      <h2>Resumão Final</h2>
+    </div>
+  </div>
+
+  <div class="recap-banner">
+    <h3>🧠 O que você PRECISA saber de cor</h3>
+    <div class="recap-grid">
+      <div class="recap-item">
+        <div class="ri-label">Briófitas (musgos)</div>
+        <div class="ri-value">Sem vasos · Pequenas · Água p/ reproduzir · <span class="hl-purple">Gametófito</span> dominante</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Pteridófitas (samambaias)</div>
+        <div class="ri-value">Com vasos · Sem semente · Esporos · <span class="hl-blue">Esporófito</span> dominante</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Gimnospermas (pinheiros)</div>
+        <div class="ri-value">Sementes NUAS · Cones · Sem fruto · <span class="hl-blue">Esporófito</span> dominante</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Angiospermas (mangueira…)</div>
+        <div class="ri-value">Flores + Frutos · Semente protegida · <span class="hl-blue">Esporófito</span> dominante</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Xilema vs Floema</div>
+        <div class="ri-value">Xilema = água + sais (bruta) · Floema = açúcares (elaborada)</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Mono vs Dicotiledônea</div>
+        <div class="ri-value">Mono = 1 cotilédone · Flor de 3 · Nervuras paralelas</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Hormônios Vegetais</div>
+        <div class="ri-value">Auxina = crescimento · Giberelina = germinação · Etileno = amadurecimento</div>
+      </div>
+      <div class="recap-item">
+        <div class="ri-label">Termos-chave</div>
+        <div class="ri-value">Criptógama: sem semente · Fanerógama: com semente · Traqueófita: com vasos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     📊 VISÃO GERAL — TABELA COMPARATIVA
+══════════════════════════════════════════ -->
+<section id="visao-geral" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <div class="section-sub">Quadro completo</div>
+      <h2>Visão Geral dos Grupos</h2>
+    </div>
+  </div>
+
+  <!-- Sequência evolutiva -->
+  <div class="evo-chain reveal">
+    <div class="evo-node">🌊 Algas Verdes<br><small style="color:var(--text3);font-weight:400">ancestral</small></div>
+    <span class="evo-arrow">→</span>
+    <div class="evo-node">🌱 Briófitas<br><small style="color:var(--text3);font-weight:400">embrião</small></div>
+    <span class="evo-arrow">→</span>
+    <div class="evo-node">🌿 Pteridófitas<br><small style="color:var(--text3);font-weight:400">+ vasos</small></div>
+    <span class="evo-arrow">→</span>
+    <div class="evo-node">🌲 Gimnospermas<br><small style="color:var(--text3);font-weight:400">+ sementes</small></div>
+    <span class="evo-arrow">→</span>
+    <div class="evo-node">🌸 Angiospermas<br><small style="color:var(--text3);font-weight:400">+ flores/frutos</small></div>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Grupo</th>
+          <th>Exemplo</th>
+          <th>Vasos</th>
+          <th>Sementes</th>
+          <th>Flores</th>
+          <th>Frutos</th>
+          <th>Fase Dominante</th>
+          <th>Classif. extras</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--purple)">Briófitas</strong></td>
+          <td>Musgos, Hepáticas</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td style="color:var(--purple)">Gametófito (n)</td>
+          <td>Atraqueófita · Criptógama · Embriófita</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--teal)">Pteridófitas</strong></td>
+          <td>Samambaias, Avencas</td>
+          <td class="yes">✓ Sim</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td style="color:var(--blue)">Esporófito (2n)</td>
+          <td>Traqueófita · Criptógama · Embriófita</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--orange)">Gimnospermas</strong></td>
+          <td>Pinheiros, Araucárias</td>
+          <td class="yes">✓ Sim</td>
+          <td class="yes">✓ Sim</td>
+          <td class="no">✗ Não</td>
+          <td class="no">✗ Não</td>
+          <td style="color:var(--blue)">Esporófito (2n)</td>
+          <td>Traqueófita · Fanerógama · Espermatófita</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--green)">Angiospermas</strong></td>
+          <td>Mangueira, Feijão…</td>
+          <td class="yes">✓ Sim</td>
+          <td class="yes">✓ Sim</td>
+          <td class="yes">✓ Sim</td>
+          <td class="yes">✓ Sim</td>
+          <td style="color:var(--blue)">Esporófito (2n)</td>
+          <td>Traqueófita · Fanerógama · Espermatófita</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Glossário de termos -->
+  <div class="card reveal" style="margin-top:20px">
+    <h3>📖 Dicionário de Classificação</h3>
+    <div class="vocab-row">
+      <span class="vocab-tag" data-tip="Formam embrião protegido — TODAS as plantas terrestres">Embriófitas</span>
+      <span class="vocab-tag" data-tip="COM vasos condutores: Pteridófitas, Gimno e Angiospermas">Traqueófitas</span>
+      <span class="vocab-tag" data-tip="SEM vasos condutores: apenas as Briófitas">Atraqueófitas</span>
+      <span class="vocab-tag" data-tip="SEM flores e SEM sementes: Briófitas e Pteridófitas">Criptógamas</span>
+      <span class="vocab-tag" data-tip="COM estruturas reprodutivas visíveis: Gimno e Angiospermas">Fanerógamas</span>
+      <span class="vocab-tag" data-tip="Produzem sementes: Gimnospermas e Angiospermas">Espermatófitas</span>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text3);margin-top:10px">💡 Passe o mouse sobre os termos para ver a definição</p>
+  </div>
+
+  <!-- Ciclo alternância de gerações -->
+  <div class="cycle-box reveal" style="margin-top:20px">
+    <h3 style="font-family:'Lora',serif;font-size:1.1rem;margin-bottom:20px;color:var(--text)">🔄 Alternância de Gerações</h3>
+    <div class="cycle-steps">
+      <div class="cycle-step"><div class="cycle-pill cy-sporo">Esporófito (2n)</div><div class="cycle-arr">→</div></div>
+      <div class="cycle-step"><div class="cycle-pill cy-neutral">Esporos (n) [Meiose]</div><div class="cycle-arr">→</div></div>
+      <div class="cycle-step"><div class="cycle-pill cy-gameto">Gametófito (n)</div><div class="cycle-arr">→</div></div>
+      <div class="cycle-step"><div class="cycle-pill cy-neutral">Gametas (n) [Mitose]</div><div class="cycle-arr">→</div></div>
+      <div class="cycle-step"><div class="cycle-pill cy-neutral">Fecundação</div><div class="cycle-arr">→</div></div>
+      <div class="cycle-step"><div class="cycle-pill cy-sporo">Zigoto (2n) → Embrião → Esporófito</div></div>
+    </div>
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--text2)">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--blue);opacity:0.7"></div>
+        Esporófito (2n) = diploide
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--text2)">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--purple);opacity:0.7"></div>
+        Gametófito (n) = haploide
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     🌱 BRIÓFITAS
+══════════════════════════════════════════ -->
+<section id="briofitas" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">🌱</div>
+    <div>
+      <div class="section-sub">Filo Bryophyta</div>
+      <h2>Briófitas</h2>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card reveal">
+      <h3>📍 O que são?</h3>
+      <p>Plantas pequenas (até ~5 cm), que vivem em <span class="highlight">ambientes úmidos e sombreados</span>. São chamadas de <em>"Anfíbios do meio vegetal"</em> — precisam de água para a reprodução (gameta masculino nada até o feminino).</p>
+    </div>
+    <div class="card reveal">
+      <h3>🔬 Estruturas</h3>
+      <ul>
+        <li><span class="highlight">Rizoide</span> — fixa no substrato (≠ raiz verdadeira)</li>
+        <li><span class="highlight">Cauloide</span> — semelhante ao caule</li>
+        <li><span class="highlight">Filoide</span> — semelhante à folha</li>
+      </ul>
+      <p style="margin-top:8px;font-size:0.82rem;color:var(--text3)">⚠️ Sem raiz, caule e folha verdadeiros!</p>
+    </div>
+    <div class="card reveal">
+      <h3>📋 Classificação</h3>
+      <ul>
+        <li><span class="hl-red">Atraqueófita</span> — sem vasos condutores</li>
+        <li><span class="hl-orange">Criptógama</span> — sem flores e sementes</li>
+        <li>Embriófita — forma embrião</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>⭐ Fase Dominante</h3>
+      <p style="font-size:1.1rem"><span class="hl-purple">Gametófito (n)</span></p>
+      <p style="margin-top:6px">É o único grupo vegetal onde o gametófito é mais desenvolvido que o esporófito. O esporófito fica preso ao gametófito.</p>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:4px">
+    <h3>🌿 Exemplos</h3>
+    <div class="vocab-row">
+      <span class="vocab-tag">Musgos</span>
+      <span class="vocab-tag">Hepáticas</span>
+      <span class="vocab-tag">Antóceros</span>
+    </div>
+    <p style="margin-top:12px;font-size:0.88rem;color:var(--text2)">
+      💡 <strong>Por que são pequenas?</strong> Sem vasos condutores, o transporte de água e nutrientes é limitado, impedindo o crescimento em altura.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     🌿 PTERIDÓFITAS
+══════════════════════════════════════════ -->
+<section id="pteridofitas" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">🌿</div>
+    <div>
+      <div class="section-sub">Filo Pteridophyta</div>
+      <h2>Pteridófitas</h2>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card reveal">
+      <h3>📍 O que são?</h3>
+      <p>Plantas maiores que as briófitas (1,0–1,5 m), com <span class="highlight">raiz, caule e folhas verdadeiros</span>. Vivem em ambientes menos úmidos. Reproduzem-se por <span class="hl-teal">esporos</span>.</p>
+    </div>
+    <div class="card reveal">
+      <h3>🔬 Estruturas específicas</h3>
+      <ul>
+        <li><span class="highlight">Soros</span> — agrupamentos de esporângios na face inferior das folhas; produzem esporos</li>
+        <li><span class="highlight">Prótalo</span> — gametófito (minúscula estrutura coração); produz gametas</li>
+        <li><span class="highlight">Rizoma</span> — tipo de caule subterrâneo</li>
+        <li><span class="highlight">Báculo</span> — folha jovem enrolada</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>📋 Classificação</h3>
+      <ul>
+        <li><span class="hl-teal">Traqueófita</span> — possui xilema e floema</li>
+        <li><span class="hl-orange">Criptógama</span> — sem flores e sementes</li>
+        <li>Embriófita — forma embrião</li>
+      </ul>
+      <p style="margin-top:8px;font-size:0.82rem;color:var(--text3)">⚠️ Ainda dependem da água para fecundação!</p>
+    </div>
+    <div class="card reveal">
+      <h3>⭐ Fase Dominante</h3>
+      <p style="font-size:1.1rem"><span class="hl-blue">Esporófito (2n)</span></p>
+      <p style="margin-top:6px">A samambaia que você vê É o esporófito. O prótalo (gametófito) é minúsculo e raramente observado.</p>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <h3>🌿 Exemplos</h3>
+    <div class="vocab-row">
+      <span class="vocab-tag">Samambaias</span>
+      <span class="vocab-tag">Avencas</span>
+      <span class="vocab-tag">Cavalinha</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     🌲 GIMNOSPERMAS
+══════════════════════════════════════════ -->
+<section id="gimnospermas" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">🌲</div>
+    <div>
+      <div class="section-sub">Filo Gymnospermae</div>
+      <h2>Gimnospermas</h2>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card reveal">
+      <h3>📍 O que são?</h3>
+      <p>Plantas grandes (1–60 m), independentes da água para reprodução. Chamadas de <em>"Répteis do meio vegetal"</em>. <span class="highlight">Gimnosperma = semente nua</span> (semente não fica dentro de fruto).</p>
+    </div>
+    <div class="card reveal">
+      <h3>🔬 Estruturas específicas</h3>
+      <ul>
+        <li><span class="highlight">Cone masculino</span> (microstróbilo) — produz grãos de pólen</li>
+        <li><span class="highlight">Cone feminino</span> (megastróbilo) — contém óvulos → sementes após fecundação</li>
+        <li><span class="highlight">Grão de pólen</span> — disperso pelo vento (sem necessidade de água!)</li>
+        <li><span class="highlight">Folha acicular</span> — "agulha" dos pinheiros</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>📋 Classificação</h3>
+      <ul>
+        <li><span class="hl-teal">Traqueófita</span> — xilema e floema</li>
+        <li><span class="hl-green">Fanerógama</span> — estruturas reprodutivas visíveis</li>
+        <li><span class="hl-green">Espermatófita</span> — produz sementes</li>
+        <li>Embriófita</li>
+      </ul>
+      <p style="margin-top:8px;font-size:0.82rem;color:var(--text3)">⚠️ Sem flores verdadeiras, sem frutos!</p>
+    </div>
+    <div class="card reveal">
+      <h3>⭐ Pinhão = semente da Araucária</h3>
+      <p style="margin-top:4px">A <strong>pinha</strong> é o cone feminino. O <strong>pinhão</strong> é a semente (nua, sem fruto). Na araucária, os sexos ficam em plantas separadas (dioica).</p>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <h3>🌿 Exemplos</h3>
+    <div class="vocab-row">
+      <span class="vocab-tag">Pinheiro</span>
+      <span class="vocab-tag">Araucária</span>
+      <span class="vocab-tag">Cipreste</span>
+      <span class="vocab-tag">Sequoia</span>
+      <span class="vocab-tag">Cica (Sago)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     🌸 ANGIOSPERMAS
+══════════════════════════════════════════ -->
+<section id="angiospermas" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">🌸</div>
+    <div>
+      <div class="section-sub">Filo Angiospermae — Grupo mais diverso</div>
+      <h2>Angiospermas</h2>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card reveal">
+      <h3>📍 Novidades evolutivas</h3>
+      <p><span class="hl-green">Flores</span> — órgão reprodutor; atrai polinizadores</p>
+      <p style="margin-top:6px"><span class="hl-green">Frutos</span> — protegem a semente e auxiliam na dispersão</p>
+      <p style="margin-top:6px">Essas estruturas garantiram o enorme sucesso evolutivo das angiospermas.</p>
+    </div>
+    <div class="card reveal">
+      <h3>📋 Classificação</h3>
+      <ul>
+        <li><span class="hl-teal">Traqueófita</span></li>
+        <li><span class="hl-green">Fanerógama</span></li>
+        <li><span class="hl-green">Espermatófita</span></li>
+        <li>Embriófita</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Estrutura da Flor -->
+  <div class="card reveal" style="margin-top:8px">
+    <h3>🌺 Estrutura da Flor</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+      <div>
+        <p style="font-size:0.82rem;color:var(--text3);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Parte Masculina (Androceu)</p>
+        <ul style="font-size:0.88rem;color:var(--text2)">
+          <li><span class="highlight">Estame</span> = Filete + Antera</li>
+          <li><span class="highlight">Antera</span> — produz grãos de pólen</li>
+          <li><span class="highlight">Filete</span> — haste que sustenta a antera</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:0.82rem;color:var(--text3);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px">Parte Feminina (Gineceu)</p>
+        <ul style="font-size:0.88rem;color:var(--text2)">
+          <li><span class="hl-purple">Pistilo/Carpelo</span> = Estigma + Estilete + Ovário</li>
+          <li><span class="hl-purple">Estigma</span> — recebe o pólen</li>
+          <li><span class="hl-purple">Estilete</span> — liga estigma ao ovário</li>
+          <li><span class="hl-purple">Ovário</span> — contém os óvulos → <em>vira fruto</em></li>
+          <li><span class="hl-purple">Óvulo</span> — após fecundação → semente</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+      <p style="font-size:0.88rem;color:var(--text2)">
+        <strong style="color:var(--text)">Outras partes:</strong>
+        <span class="highlight"> Pétalas</span> — atraem polinizadores ·
+        <span class="highlight"> Sépalas</span> — protegem o botão floral ·
+        <span class="highlight"> Pedúnculo</span> — sustenta a flor ·
+        <span class="highlight"> Receptáculo</span> — base onde ficam os órgãos
+      </p>
+    </div>
+  </div>
+
+  <!-- Frutos -->
+  <div class="card reveal" style="margin-top:8px">
+    <h3>🍎 Tipos de Frutos</h3>
+    <div class="table-wrap" style="margin-top:12px;border-radius:8px">
+      <table>
+        <thead>
+          <tr><th>Tipo</th><th>Características</th><th>Exemplos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--green)">Carnoso</strong></td>
+            <td>Reserva de substâncias, suculento</td>
+            <td>Maçã, manga, pêssego, laranja</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange)">Seco</strong></td>
+            <td>Pericarpo seco, pouca água</td>
+            <td>Noz, amendoim, feijão</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--blue)">Partenocárpico</strong></td>
+            <td>Sem fecundação → sem sementes</td>
+            <td>Banana, uva sem caroço</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--red)">Pseudofruto</strong></td>
+            <td>Origina-se de outras partes da flor, não só do ovário</td>
+            <td>Caju*, Abacaxi, Maçã**</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text3);margin-top:10px">* No caju: a parte carnosa (pedúnculo) é o pseudofruto; a castanha é o fruto verdadeiro. ** A parte carnosa da maçã é o receptáculo floral.</p>
+  </div>
+
+  <!-- Semente -->
+  <div class="card reveal" style="margin-top:8px">
+    <h3>🌰 Estrutura da Semente</h3>
+    <div class="card-grid" style="margin-top:8px">
+      <div>
+        <ul style="font-size:0.88rem;color:var(--text2)">
+          <li><span class="highlight">Tegumento</span> — casca protetora</li>
+          <li><span class="highlight">Endosperma</span> — reserva nutritiva (albúmen)</li>
+          <li><span class="highlight">Cotilédones</span> — folhas embrionárias</li>
+        </ul>
+      </div>
+      <div>
+        <ul style="font-size:0.88rem;color:var(--text2)">
+          <li><span class="highlight">Embrião</span> contém:</li>
+          <li><span class="hl-teal">Radícula</span> → origina a raiz</li>
+          <li><span class="hl-teal">Caulículo</span> → origina o caule</li>
+          <li><span class="hl-teal">Gêmula/Plúmula</span> → folhas e brotos</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:10px 14px;background:var(--bg3);border-radius:8px;font-size:0.85rem;color:var(--text2)">
+      🌱 <strong>Germinação</strong> ocorre com: <span class="highlight">água + oxigênio + temperatura adequada</span>
+    </div>
+  </div>
+
+  <!-- Mono vs Dicolit -->
+  <div class="card reveal" style="margin-top:8px">
+    <h3>🌾 Monocotiledôneas vs Dicotiledôneas</h3>
+    <div class="table-wrap" style="margin-top:12px;border-radius:8px">
+      <table>
+        <thead>
+          <tr><th>Característica</th><th>🌾 Monocotiledôneas</th><th>🌿 Dicotiledôneas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cotilédones</td><td><span class="hl-purple">1 cotilédone</span></td><td><span class="hl-orange">2 cotilédones</span></td></tr>
+          <tr><td>Raiz</td><td>Fasciculada (cabelos)</td><td>Pivotante (principal + secundárias)</td></tr>
+          <tr><td>Nervuras</td><td>Paralelas</td><td>Ramificadas / reticuladas</td></tr>
+          <tr><td>Flores</td><td>Trímeras (múltiplos de 3)</td><td>Tetrâmeras ou pentâmeras (4 ou 5)</td></tr>
+          <tr><td>Vasos no caule</td><td>Espalhados</td><td>Organizados em anel</td></tr>
+          <tr><td>Exemplos</td><td>Arroz, milho, orquídea, cana</td><td>Feijão, batata, abóbora, rosa</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     🔬 TECIDOS VEGETAIS
+══════════════════════════════════════════ -->
+<section id="tecidos" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">🔬</div>
+    <div>
+      <div class="section-sub">Histologia Vegetal</div>
+      <h2>Tecidos Vegetais</h2>
+    </div>
+  </div>
+
+  <!-- Condutores -->
+  <div class="card reveal">
+    <h3>🚰 Tecidos Condutores — O mais importante!</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+      <div style="padding:14px;background:rgba(88,166,255,0.08);border:1px solid rgba(88,166,255,0.25);border-radius:10px">
+        <p style="font-weight:700;color:var(--blue);font-size:1rem;margin-bottom:6px">XILEMA (Lenho)</p>
+        <p style="font-size:0.88rem;color:var(--text2)">Transporta <strong>seiva bruta</strong> = água + sais minerais</p>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:6px">Direção: raiz → folhas (ascendente)</p>
+        <p style="font-size:0.82rem;color:var(--text3)">Células mortas com parede espessa</p>
+      </div>
+      <div style="padding:14px;background:rgba(63,185,80,0.08);border:1px solid rgba(63,185,80,0.25);border-radius:10px">
+        <p style="font-weight:700;color:var(--green);font-size:1rem;margin-bottom:6px">FLOEMA (Líber)</p>
+        <p style="font-size:0.88rem;color:var(--text2)">Transporta <strong>seiva elaborada</strong> = açúcares (produto da fotossíntese)</p>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:6px">Direção: folhas → outras partes</p>
+        <p style="font-size:0.82rem;color:var(--text3)">Células vivas (tubos crivados)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid" style="margin-top:8px">
+    <div class="card reveal">
+      <h3>🛡️ Epiderme</h3>
+      <ul>
+        <li>Reveste partes jovens; 1ª barreira</li>
+        <li><span class="highlight">Cutícula</span> — cera; evita desidratação</li>
+        <li><span class="highlight">Estômatos</span> — trocas gasosas e transpiração</li>
+        <li><span class="highlight">Tricomas</span> — pelos; proteção e absorção</li>
+        <li><span class="highlight">Acúleos</span> — espinhos (ex: roseira)</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>🪨 Súber (Cortiça)</h3>
+      <ul>
+        <li>Tecido morto, rico em <span class="hl-orange">suberina</span></li>
+        <li>Substitui a epiderme em órgãos velhos</li>
+        <li>Impermeabiliza, protege, reduz perda de água</li>
+        <li>Ex: casca de árvores adultas, rolhas</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>🌿 Parênquima</h3>
+      <ul>
+        <li>Preenchimento — células vivas</li>
+        <li><span class="highlight">Clorênquima</span> — tem cloroplastos → faz fotossíntese</li>
+        <li><span class="highlight">Reserva</span> — armazena amido, água ou ar</li>
+        <li>Aerênquimo — plantas aquáticas (tem ar)</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>💪 Sustentação</h3>
+      <ul>
+        <li><span class="highlight">Colênquima</span> — células vivas; sustenta partes jovens; parede irregularmente espessa</li>
+        <li><span class="highlight">Esclerênquima</span> — células mortas; paredes muito espessas; sustentação rígida (fibras e esclereídeos)</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>🍯 Tecidos Secretores</h3>
+      <ul>
+        <li><span class="highlight">Nectários</span> — produzem néctar (atraem polinizadores)</li>
+        <li><span class="highlight">Vasos lactíferos</span> — secretam látex (seringueira, defesa)</li>
+        <li><span class="highlight">Pelos secretores</span> — substâncias variadas</li>
+        <li><span class="highlight">Canais resiníferos</span> — pinheiros (resina)</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>🌱 Meristemas (Tecidos de divisão)</h3>
+      <ul>
+        <li>Células jovens que se dividem por mitose</li>
+        <li><span class="highlight">Meristema apical</span> — crescimento em comprimento (ponta da raiz e do caule)</li>
+        <li><span class="highlight">Meristema lateral</span> — crescimento em espessura (câmbio)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ⚗️ HORMÔNIOS VEGETAIS
+══════════════════════════════════════════ -->
+<section id="hormonios" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">⚗️</div>
+    <div>
+      <div class="section-sub">Fitormônios</div>
+      <h2>Hormônios Vegetais</h2>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <h3>🔑 Os 3 principais para a prova</h3>
+    <div style="margin-top:16px">
+      <div class="hormone-card hc-auxina">
+        <div class="hname" style="color:var(--green)">Auxina (AIA) <span>produzida em folhas jovens e sementes</span></div>
+        <p>Estimula <strong>crescimento e alongamento</strong> celular. Atua em raízes e caules. Responsável pelo <strong>fototropismo</strong> (crescimento em direção à luz) — o lado sem luz recebe mais auxina e cresce mais rápido, curvando o caule para a luz. Concentração alta inibe raízes e estimula caules.</p>
+      </div>
+      <div class="hormone-card hc-gibere" style="margin-top:16px">
+        <div class="hname" style="color:var(--blue)">Giberelina <span>produzida em folhas jovens, raízes e embriões</span></div>
+        <p>Estimula <strong>crescimento do caule</strong>, <strong>floração</strong>, <strong>germinação</strong> e quebra de dormência de sementes. Também aumenta o tamanho de frutos. Exemplo: sementes em dormência "acordam" com giberelina.</p>
+      </div>
+      <div class="hormone-card hc-etileno" style="margin-top:16px">
+        <div class="hname" style="color:var(--orange)">Etileno <span>hormônio gasoso; produzido em várias partes</span></div>
+        <p>Estimula <strong>maturação dos frutos</strong> e <strong>queda de folhas e flores</strong> (abscisão). É o único hormônio vegetal gasoso. Exemplo clássico: uma banana madura libera etileno e acelera o amadurecimento de outras frutas próximas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:8px">
+    <h3>💡 Outros hormônios que podem cair</h3>
+    <ul style="font-size:0.88rem;color:var(--text2)">
+      <li><span class="hl-teal">Citocininas</span> — estimulam divisão celular e retardam envelhecimento das folhas</li>
+      <li><span class="hl-red">Ácido Abscísico (ABA)</span> — inibe crescimento, estimula dormência e fechamento dos estômatos (estresse hídrico)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ❓ PERGUNTAS PROVÁVEIS
+══════════════════════════════════════════ -->
+<section id="perguntas" class="reveal">
+  <div class="section-header">
+    <div class="section-icon">❓</div>
+    <div>
+      <div class="section-sub">Clique para revelar a resposta</div>
+      <h2>Perguntas Prováveis da Prova</h2>
+    </div>
+  </div>
+
+  <div id="qa-container">
+    <!-- Q&A items are injected by JS -->
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:1.4rem;margin-bottom:8px">🌿</p>
+  <p>Feito por <strong>Marco Polo</strong> para fins educacionais &middot;
+     <a href="https://instagram.com/marco_polo_ofc" target="_blank">@marco_polo_ofc</a></p>
+  <p style="margin-top:6px;color:var(--text3)">Materiais fornecidos pela Profª. <strong style="color:var(--text2)">Adriana da Silva Oliveira</strong></p>
+  <p style="margin-top:4px;color:var(--text3)">Desenvolvido de forma independente, com fins exclusivamente educacionais.</p>
+  <p style="margin-top:12px;font-size:0.75rem;color:var(--text3)">
+    Biologia · Reino Metaphyta · 2º Ano &middot; 2026
+  </p>
+</footer>
+
+<script>
+// ─── DARK/LIGHT TOGGLE ───
+function toggleMode() {
+  const body = document.body;
+  const btn = document.getElementById('modeBtn');
+  if (body.classList.contains('light')) {
+    body.classList.remove('light');
+    body.classList.add('dark');
+    btn.textContent = '☀️ Modo Claro';
+  } else {
+    body.classList.remove('dark');
+    body.classList.add('light');
+    btn.textContent = '🌙 Modo Escuro';
+  }
+}
+
+// ─── FLOATING LEAVES ───
+const leafEmojis = ['🍃','🌿','🌱','🍀','🌾','🍂'];
+const container = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf';
+  leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+  leaf.style.left = Math.random() * 100 + 'vw';
+  leaf.style.animationDuration = (12 + Math.random() * 20) + 's';
+  leaf.style.animationDelay = (-Math.random() * 20) + 's';
+  leaf.style.fontSize = (10 + Math.random() * 14) + 'px';
+  container.appendChild(leaf);
+}
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ─── PROGRESS BAR ───
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ─── Q&A DATA ───
+const qaData = [
+  { q: "Quais são as características gerais das plantas (Reino Metaphyta)?",
+    a: "São seres multicelulares, eucariontes, autótrofos fotossintetizantes, com parede celular de celulose, cloroplastos com clorofila a e b, amido como reserva energética e formação de embrião (embriófitas)." },
+  { q: "De qual grupo as plantas se originaram e por quê?",
+    a: "Das algas verdes, pois ambos possuem clorofila a e b, parede celular com celulose e reserva de amido. Algumas algas verdes também apresentam alternância de gerações." },
+  { q: "Por que as briófitas são chamadas de 'anfíbios do meio vegetal'?",
+    a: "Porque precisam de água para a reprodução: o gameta masculino (anterozoide) precisa nadar até o gameta feminino. Assim como anfíbios, precisam de água para parte do ciclo de vida." },
+  { q: "Por que as briófitas são pequenas?",
+    a: "Porque não possuem vasos condutores (são atraqueófitas). Sem xilema e floema, o transporte de água e nutrientes é limitado, impedindo que cresçam em altura." },
+  { q: "O que é a fase dominante nas briófitas e por que é diferente dos outros grupos?",
+    a: "Nas briófitas, o gametófito (n) é a fase dominante e visível. Em todos os outros grupos vegetais (pteridófitas, gimnospermas e angiospermas), o esporófito (2n) é a fase dominante." },
+  { q: "O que são soros nas pteridófitas?",
+    a: "São estruturas localizadas na face inferior das folhas das samambaias, onde ficam agrupados os esporângios que produzem esporos. Aparecem como pontinhos escuros." },
+  { q: "O que diferencia gimnospermas de pteridófitas?",
+    a: "As gimnospermas possuem sementes e grãos de pólen, enquanto as pteridófitas não possuem sementes e se reproduzem por esporos. Além disso, as gimnospermas não precisam de água para a fecundação." },
+  { q: "O que significa 'gimnosperma'? E por que a araucária ilustra bem isso?",
+    a: "Gimnosperma = 'semente nua'. A semente não fica protegida dentro de um fruto. Na araucária, o pinhão (semente) fica na pinha (cone feminino), diretamente exposto." },
+  { q: "O que diferencia angiospermas de gimnospermas?",
+    a: "As angiospermas possuem flores verdadeiras e frutos, enquanto as gimnospermas não possuem flores nem frutos. Nas angiospermas, a semente fica protegida dentro do fruto." },
+  { q: "O que é um pseudofruto? Dê um exemplo.",
+    a: "É um 'fruto falso' que se origina de outras partes da flor além do ovário. Exemplo: no caju, a parte carnosa e suculenta é o pedúnculo floral (pseudofruto); a castanha é o fruto verdadeiro." },
+  { q: "Qual a diferença entre Xilema e Floema?",
+    a: "Xilema (lenho) transporta seiva bruta = água + sais minerais, da raiz para as folhas (ascendente). Floema (líber) transporta seiva elaborada = açúcares e matéria orgânica produzidos na fotossíntese, das folhas para outras partes." },
+  { q: "Como diferenciar monocotiledôneas de dicotiledôneas? (4 características)",
+    a: "Mono: 1 cotilédone, raiz fasciculada, nervuras paralelas, flores em múltiplos de 3. Dico: 2 cotilédones, raiz pivotante, nervuras ramificadas, flores em múltiplos de 4 ou 5." },
+  { q: "Quais são as funções das auxinas, giberelinas e etileno?",
+    a: "Auxina: estimula crescimento e alongamento celular (fototropismo). Giberelina: estimula crescimento do caule, floração, germinação e quebra de dormência. Etileno: único hormônio gasoso; estimula amadurecimento de frutos e queda de folhas e flores." },
+  { q: "O que são criptógamas e fanerógamas? Dê exemplos.",
+    a: "Criptógamas: plantas sem flores e sem sementes (briófitas e pteridófitas). Fanerógamas (espermatófitas): plantas com estruturas reprodutivas visíveis e que produzem sementes (gimnospermas e angiospermas)." },
+  { q: "O que é a alternância de gerações?",
+    a: "É o ciclo de vida das plantas, que alterna entre duas fases: esporófito (2n, diploide) que produz esporos por meiose, e gametófito (n, haploide) que produz gametas por mitose. Os gametas se unem na fecundação, formando o zigoto (2n) que origina o esporófito." },
+];
+
+const container2 = document.getElementById('qa-container');
+qaData.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'qa-item reveal';
+  div.innerHTML = `
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span>${i+1}. ${item.q}</span>
+      <span class="qa-arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <p>${item.a}</p>
+    </div>
+  `;
+  container2.appendChild(div);
+  observer.observe(div);
+});
+
+function toggleQA(el) {
+  const ans = el.nextElementSibling;
+  const arrow = el.querySelector('.qa-arrow');
+  const isOpen = ans.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.qa-answer.open').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.qa-arrow').forEach(a => a.style.transform = '');
+  if (!isOpen) {
+    ans.classList.add('open');
+    arrow.style.transform = 'rotate(180deg)';
+  }
+}
+</script>
+</body>
+</html>
